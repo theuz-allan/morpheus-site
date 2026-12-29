@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links | Morpheus Developed</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<style>
+.bio{width:min(27rem,100% - 2rem);min-height:100vh;margin:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem 0;gap:.8rem}
+.bio img{width:13rem;mix-blend-mode:screen}
+.bio h1{font-size:1.25rem;margin:0}
+.bio .btn{width:100%;padding:1rem;border-radius:1rem;backdrop-filter:blur(14px)}
+.bio .btn:hover{border-color:var(--ciano);transform:translateY(-2px)}
+.redes{display:flex;gap:1.5rem;margin-top:1rem}
+.redes a{color:var(--ciano);font-weight:600}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="blob"></div>
+<main class="bio">
+<img src="logo.jpg" alt="Logo Morpheus Developed">
+<h1>Morpheus Developed</h1>
+<p>Sites, sistemas personalizados e automações inteligentes para o seu negócio crescer no digital.</p>
+<a class="btn forte" data-link="whatsapp" href="contato.html">Falar no WhatsApp</a>
+<a class="btn" href="contato.html">Solicitar orçamento</a>
+<a class="btn" href="servicos.html">Conhecer as soluções</a>
+<a class="btn" data-link="whatsapp" href="contato.html">Consultoria gratuita</a>
+<div class="redes"><a data-link="instagram" hidden>Instagram</a><a data-link="email" hidden>E-mail</a></div>
+</main>
+<script>
+// Preencha com os dados da empresa
+const LINKS = {
+  whatsapp: "",  // ex.: https://wa.me/55DDDNUMERO
+  instagram: "", // ex.: https://www.instagram.com/suaempresa/
+  email: ""      // ex.: mailto:contato@suaempresa.com
+};
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.hidden = false; }
+});
+</script>
+<script src="fx.js"></script>
+</body>
+</html>
